@@ -45,15 +45,3 @@ Amber-Bellows/
 │   └── favicon.svg     # Browser tab icon
 └── README.md
 ```
-
-## Running Locally
-
-No backend or build step is required. Open `Amber-Bellows/index.html` directly in any modern desktop browser, or serve the `Amber-Bellows` directory with any static file server.
-
-## Deploying with GitHub Pages
-
-1. Push the `Amber-Bellows` repository to GitHub.
-2. Open **Settings → Pages** in your GitHub repository.
-3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-4. Select the `main` branch and `/ (root)` folder, then click **Save**.
-5. Your game will be live at `https://<your-username>.github.io/Amber-Bellows/`.
