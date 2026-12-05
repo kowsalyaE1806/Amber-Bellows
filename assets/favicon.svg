@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="amberCore" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#fff3b0"/>
+      <stop offset="55%" stop-color="#ffb703"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </radialGradient>
+    <linearGradient id="brassRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5c542"/>
+      <stop offset="50%" stop-color="#b46927"/>
+      <stop offset="100%" stop-color="#5c2d0c"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#16100c"/>
+  <g transform="translate(32,32)">
+    <path d="M-5,-26 L5,-26 L7,-20 L12,-18 L17,-22 L24,-15 L20,-10 L22,-5 L28,-3 L28,5 L22,7 L20,12 L24,17 L17,24 L12,20 L7,22 L5,28 L-5,28 L-7,22 L-12,20 L-17,24 L-24,17 L-20,12 L-22,7 L-28,5 L-28,-3 L-22,-5 L-20,-10 L-24,-15 L-17,-22 L-12,-18 L-7,-20 Z" fill="url(#brassRing)" stroke="#2b1608" stroke-width="2"/>
+    <circle r="15" fill="#1f140d" stroke="#d4af37" stroke-width="2"/>
+    <polygon points="0,-11 9,0 0,11 -9,0" fill="url(#amberCore)" stroke="#ffe169" stroke-width="1.5"/>
+  </g>
+</svg>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amber Bellows — Steampunk 2D Vehicle Adventure</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="gameContainer">
+    <canvas id="gameCanvas" aria-label="Amber Bellows Game Viewport"></canvas>
+
+    <!-- In-Game HUD -->
+    <header id="hud" class="hud hidden">
+      <div class="hud-top">
+        <div class="hud-panel hud-level-info">
+          <span class="brass-rivet tl"></span><span class="brass-rivet tr"></span>
+          <span class="brass-rivet bl"></span><span class="brass-rivet br"></span>
+          <div class="label-tiny">SECTOR</div>
+          <div id="hudLevelName" class="hud-level-title">1. Amber Valley</div>
+        </div>
+
+        <div class="hud-panel hud-distance-panel">
+          <div class="distance-header">
+            <span class="label-tiny">ROUTE PROGRESS</span>
+            <span id="hudDistanceText" class="mono-val">0 m / 1100 m</span>
+          </div>
+          <div class="distance-track">
+            <div id="hudDistanceFill" class="distance-fill"></div>
+            <div id="hudDistanceMarker" class="distance-marker" title="Vehicle Position"></div>
+          </div>
+        </div>
+
+        <div class="hud-panel hud-score-panel">
+          <div>
+            <div class="label-tiny">SCORE</div>
+            <div id="hudScore" class="mono-val gold-text">0</div>
+          </div>
+          <div class="hud-divider"></div>
+          <div>
+            <div class="label-tiny">AMBER</div>
+            <div id="hudAmberCount" class="mono-val amber-text">0</div>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button id="btnMusic" class="icon-btn" title="Toggle Background Music (M)" aria-label="Toggle Music">♫</button>
+          <button id="btnSfx" class="icon-btn" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">🔊</button>
+          <button id="btnRestart" class="icon-btn" title="Restart Level (R)" aria-label="Restart Level">↻</button>
+          <button id="btnPause" class="icon-btn" title="Pause Game (P / Esc)" aria-label="Pause Game">❚❚</button>
+        </div>
+      </div>
+
+      <!-- Tutorial / Event Banner -->
+      <div id="tutorialBanner" class="tutorial-banner hidden">
+        <span class="tutorial-icon">⚙</span>
+        <span id="tutorialText">Hold D or → to drive forward. Collect glowing Amber Canisters to fuel your bellows!</span>
+      </div>
+
+      <!-- Bottom Telemetry & Controls -->
+      <div class="hud-bottom">
+        <div class="telemetry-cluster">
+          <!-- Brass Speedometer -->
+          <div class="hud-panel speedometer-panel">
+            <svg class="speed-dial" viewBox="0 0 120 82" aria-hidden="true">
+              <defs>
+                <linearGradient id="dialArc" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#eab308"/>
+                  <stop offset="70%" stop-color="#f97316"/>
+                  <stop offset="100%" stop-color="#ef4444"/>
+                </linearGradient>
+              </defs>
+              <path d="M 16 68 A 46 46 0 1 1 104 68" fill="none" stroke="#362417" stroke-width="8" stroke-linecap="round"/>
+              <path d="M 16 68 A 46 46 0 1 1 104 68" fill="none" stroke="url(#dialArc)" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+              <g id="speedNeedle" transform="rotate(-118 60 58)">
+                <polygon points="58,58 60,16 62,58" fill="#ffb703"/>
+                <circle cx="60" cy="58" r="6" fill="#d4af37" stroke="#241307" stroke-width="2"/>
+              </g>
+            </svg>
+            <div class="speed-readout">
+              <span id="hudSpeed" class="mono-val">0</span>
+              <span class="unit">KM/H</span>
+            </div>
+            <div id="hudBoostBadge" class="boost-badge">SURGE READY</div>
+          </div>
+
+          <!-- Amber Energy & Hull Gauges -->
+          <div class="hud-panel gauges-panel">
+            <div class="gauge-row">
+              <div class="gauge-label-row">
+                <span class="label-tiny">AMBER ENERGY</span>
+                <span id="hudEnergyPct" class="mono-val amber-text">100%</span>
+              </div>
+              <div class="amber-tube">
+                <div id="hudEnergyFill" class="amber-tube-fill"></div>
+                <div class="tube-glass-shine"></div>
+                <div class="tube-ticks"></div>
+              </div>
+            </div>
+
+            <div class="gauge-row">
+              <div class="gauge-label-row">
+                <span class="label-tiny">CHASSIS HULL</span>
+                <span id="hudHullPct" class="mono-val">100%</span>
+              </div>
+              <div class="hull-tube">
+                <div id="hudHullFill" class="hull-tube-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- On-Screen Touch / Mouse Pedals & Key Hint -->
+        <div class="controls-cluster">
+          <div class="key-hints">
+            <span><kbd>A</kbd>/<kbd>←</kbd> Brake·Rev</span>
+            <span><kbd>D</kbd>/<kbd>→</kbd> Throttle</span>
+            <span><kbd>W</kbd>/<kbd>S</kbd> Balance</span>
+            <span><kbd>Space</kbd> Surge</span>
+          </div>
+          <div class="pedal-buttons">
+            <button id="btnPedalReverse" class="pedal-btn" data-control="left" title="Brake / Reverse">◀ REV</button>
+            <button id="btnPedalTiltUp" class="pedal-btn small" data-control="tiltUp" title="Pitch Nose Up">↺</button>
+            <button id="btnPedalTiltDown" class="pedal-btn small" data-control="tiltDown" title="Pitch Nose Down">↻</button>
+            <button id="btnPedalBoost" class="pedal-btn boost" data-control="boost" title="Bellows Steam Surge">🔥 SURGE</button>
+            <button id="btnPedalGas" class="pedal-btn gas" data-control="right" title="Accelerate Forward">GAS ▶</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Menu Overlay -->
+    <section id="menuScreen" class="overlay-screen">
+      <div class="steampunk-card menu-card">
+        <span class="brass-rivet tl"></span><span class="brass-rivet tr"></span>
+        <span class="brass-rivet bl"></span><span class="brass-rivet br"></span>
+
+        <img src="assets/emblem.svg" alt="Amber Bellows Emblem" class="menu-emblem" />
+        <p class="subtitle-tag">STEAM &amp; AMBER PROPULSION EXPEDITION</p>
+        <h1 class="game-title">AMBER BELLOWS</h1>
+        <p class="menu-desc">
+          Pilot an amber-fueled mechanical crawler across treacherous valleys, clockwork peaks, and the subterranean furnace. Balance your chassis, conserve fuel, and reach every station gate.
+        </p>
+
+        <div class="menu-buttons">
+          <button id="btnStartGame" class="btn-primary">
+            <span class="btn-gear">⚙</span> START EXPEDITION
+          </button>
+          <button id="btnLevelSelect" class="btn-secondary">SELECT LEVEL (1–3)</button>
+          <button id="btnControls" class="btn-secondary">OPERATOR MANUAL &amp; CONTROLS</button>
+        </div>
+
+        <div class="menu-footer-stats">
+          <div class="stat-pill">
+            <span class="label-tiny">TOTAL BEST SCORE</span>
+            <span id="menuTotalScore" class="mono-val gold-text">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="label-tiny">SECTORS CLEARED</span>
+            <span id="menuClearedCount" class="mono-val amber-text">0 / 3</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Level Selection Screen -->
+    <section id="levelSelectScreen" class="overlay-screen hidden">
+      <div class="steampunk-card wide-card">
+        <span class="brass-rivet tl"></span><span class="brass-rivet tr"></span>
+        <span class="brass-rivet bl"></span><span class="brass-rivet br"></span>
+
+        <div class="screen-header">
+          <div>
+            <p class="subtitle-tag">EXPEDITION CHART</p>
+            <h2>SELECT LEVEL</h2>
+          </div>
+          <button id="btnLevelBack" class="btn-ghost">← BACK TO MENU</button>
+        </div>
+
+        <div id="levelCardsGrid" class="level-grid">
+          <!-- Populated dynamically from levels.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Vehicle Controls / Operator Manual Screen -->
+    <section id="controlsScreen" class="overlay-screen hidden">
+      <div class="steampunk-card wide-card">
+        <span class="brass-rivet tl"></span><span class="brass-rivet tr"></span>
+        <span class="brass-rivet bl"></span><span class="brass-rivet br"></span>
+
+        <div class="screen-header">
+          <div>
+            <p class="subtitle-tag">AMBER BELLOWS MK-IV</p>
+            <h2>OPERATOR MANUAL</h2>
+          </div>
+          <button id="btnControlsBack" class="btn-ghost">← BACK</button>
+        </div>
+
+        <div class="manual-grid">
+          <div class="manual-box">
+            <h3>DRIVING &amp; BALANCE</h3>
+            <ul class="manual-list">
+              <li><strong>Throttle / Forward:</strong> <kbd>D</kbd> or <kbd>→</kbd></li>
+              <li><strong>Brake / Reverse:</strong> <kbd>A</kbd> or <kbd>←</kbd></li>
+              <li><strong>Pitch Nose Up / Down:</strong> <kbd>W</kbd> / <kbd>S</kbd> or <kbd>↑</kbd> / <kbd>↓</kbd> (also <kbd>A</kbd>/<kbd>D</kbd> mid-air)</li>
+              <li><strong>Bellows Steam Surge:</strong> <kbd>Space</kbd> or <kbd>Shift</kbd> for extra hill-climbing torque</li>
+              <li><strong>Pause / Restart:</strong> <kbd>P</kbd> or <kbd>Esc</kbd> to pause · <kbd>R</kbd> to restart</li>
+            </ul>
+          </div>
+
+          <div class="manual-box">
+            <h3>AMBER ENERGY &amp; SURVIVAL</h3>
+            <ul class="manual-list">
+              <li><strong>Amber Canisters:</strong> Glowing diamond tanks restore <strong>+24% to +30%</strong> Amber Energy and award bonus score.</li>
+              <li><strong>Brass Cogs:</strong> Spinning gears grant <strong>+120</strong> expedition points.</li>
+              <li><strong>Coasting Saves Fuel:</strong> Release throttle on downhills to preserve amber reserves!</li>
+              <li><strong>Avoid Overturning:</strong> Land wheels-first after jumps. Roof impacts and moving hazards damage Chassis Hull.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="manual-footer">
+          <button id="btnControlsPlay" class="btn-primary">LAUNCH EXPEDITION</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause Overlay -->
+    <section id="pauseScreen" class="overlay-screen hidden">
+      <div class="steampunk-card compact-card">
+        <span class="brass-rivet tl"></span><span class="brass-rivet tr"></span>
+        <span class="brass-rivet bl"></span><span class="brass-rivet br"></span>
+
+        <p class="subtitle-tag">BOILER STANDBY</p>
+        <h2>EXPEDITION PAUSED</h2>
+        <div class="menu-buttons">
+          <button id="btnResume" class="btn-primary">RESUME DRIVE</button>
+          <button id="btnPauseRestart" class="btn-secondary">RESTART LEVEL</button>
+          <button id="btnPauseControls" class="btn-secondary">CONTROLS</button>
+          <button id="btnPauseLevels" class="btn-secondary">LEVEL SELECTION</button>
+          <button id="btnPauseMenu" class="btn-ghost">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Level Complete / Victory Screen -->
+    <section id="victoryScreen" class="overlay-screen hidden">
+      <div class="steampunk-card result-card">
+        <span class="brass-rivet tl"></span><span class="brass-rivet tr"></span>
+        <span class="brass-rivet bl"></span><span class="brass-rivet br"></span>
+
+        <p id="victoryTag" class="subtitle-tag">SECTOR CLEARED</p>
+        <h2 id="victoryTitle">AMBER VALLEY COMPLETE!</h2>
+        <p id="victorySubtitle" class="menu-desc">Your bellows held steady and the boiler reached the station gate.</p>
+
+        <div class="result-stats">
+          <div class="result-row"><span>Distance Covered</span><strong id="vicDistance" class="mono-val">1100 m</strong></div>
+          <div class="result-row"><span>Amber &amp; Cogs Collected</span><strong id="vicPickups" class="mono-val amber-text">0</strong></div>
+          <div class="result-row"><span>Remaining Amber Bonus</span><strong id="vicFuelBonus" class="mono-val">+0</strong></div>
+          <div class="result-row"><span>Completion Time</span><strong id="vicTime" class="mono-val">00:00</strong></div>
+          <div class="result-row total"><span>FINAL SCORE</span><strong id="vicTotalScore" class="mono-val gold-text">0</strong></div>
+        </div>
+
+        <div id="vicNewRecord" class="new-record-badge hidden">★ NEW HIGH SCORE RECORD ★</div>
+
+        <div class="result-actions">
+          <button id="btnNextLevel" class="btn-primary">NEXT LEVEL →</button>
+          <button id="btnVictoryReplay" class="btn-secondary">REPLAY LEVEL</button>
+          <button id="btnVictoryMenu" class="btn-ghost">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Over Screen -->
+    <section id="gameOverScreen" class="overlay-screen hidden">
+      <div class="steampunk-card result-card danger-card">
+        <span class="brass-rivet tl"></span><span class="brass-rivet tr"></span>
+        <span class="brass-rivet bl"></span><span class="brass-rivet br"></span>
+
+        <p class="subtitle-tag danger-tag">EXPEDITION HALTED</p>
+        <h2 id="gameOverTitle">BOILER FAILURE</h2>
+        <p id="gameOverReason" class="menu-desc">Amber energy reserves ran dry before reaching the station.</p>
+
+        <div class="result-stats">
+          <div class="result-row"><span>Distance Reached</span><strong id="goDistance" class="mono-val">0 m / 1100 m</strong></div>
+          <div class="result-row"><span>Current Score</span><strong id="goScore" class="mono-val gold-text">0</strong></div>
+        </div>
+
+        <div class="result-actions">
+          <button id="btnRetryLevel" class="btn-primary">↻ RETRY LEVEL</button>
+          <button id="btnGameOverLevels" class="btn-secondary">SELECT LEVEL</button>
+          <button id="btnGameOverMenu" class="btn-ghost">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Scripts in dependency order (compatible with both file:// and HTTP) -->
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/levels.js"></script>
+  <script defer src="js/physics.js"></script>
+  <script defer src="js/renderer.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/game.js"></script>
+</body>
+</html>
