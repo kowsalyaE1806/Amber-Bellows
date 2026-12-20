@@ -277,3 +277,4 @@
     AmberBellows.game = new AmberBellowsGame();
   });
 })(window);
+// End of Amber Bellows core state controller
