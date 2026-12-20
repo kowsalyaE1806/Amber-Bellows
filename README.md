@@ -63,3 +63,4 @@ Controls: Use Spacebar or Up Arrow to pump the bellows and regulate heat.
 Objective: Maintain optimal forge temperature to craft all ancient artifacts.
 Hazard Warning: Overheating the furnace will reset current forging progress.
 Scoring: Earn higher efficiency ranks by crafting with minimal bellows pumps.
+Tech Stack: Built with HTML5 Canvas, CSS3, and Vanilla JavaScript.
