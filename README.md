@@ -66,3 +66,4 @@ Scoring: Earn higher efficiency ranks by crafting with minimal bellows pumps.
 Tech Stack: Built with HTML5 Canvas, CSS3, and Vanilla JavaScript.
 Browser Compatibility: Tested on Chrome, Edge, and Firefox desktop browsers.
 Offline Playability: Runs locally with zero external server dependencies.
+Audio Support: Includes procedural Web Audio feedback with mute option.
