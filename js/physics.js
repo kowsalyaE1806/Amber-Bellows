@@ -1,3 +1,4 @@
+// Airflow dynamics, heat transfer, and cooling rate physics
 (function (global) {
   'use strict';
 
