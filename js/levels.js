@@ -450,3 +450,4 @@
     return new LevelInstance(def);
   };
 })(window);
+// End of forging challenge definitions
