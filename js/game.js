@@ -1,3 +1,4 @@
+// Main game loop, state machine, and forge progression logic
 (function (global) {
   'use strict';
 
