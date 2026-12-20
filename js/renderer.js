@@ -806,3 +806,4 @@
 
   AmberBellows.Renderer = Renderer;
 })(window);
+// End of furnace lighting and particle drawing routines
