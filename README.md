@@ -59,3 +59,4 @@ No backend or build step is required. Open `Amber-Bellows/index.html` directly i
 5. Your game will be live at `https://<your-username>.github.io/Amber-Bellows/`.
 ## Game Overview: Forge and bellows timing puzzle adventure.
 ## Game Overview: Forge and bellows timing puzzle adventure.
+Controls: Use Spacebar or Up Arrow to pump the bellows and regulate heat.
