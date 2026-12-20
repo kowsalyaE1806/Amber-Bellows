@@ -1,3 +1,4 @@
+// Temperature gauge UI, stage overlays, and score summary screens
 (function (global) {
   'use strict';
 
