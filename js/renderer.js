@@ -1,3 +1,4 @@
+// 2D Canvas rendering for bellows animation, embers, and furnace glow
 (function (global) {
   'use strict';
 

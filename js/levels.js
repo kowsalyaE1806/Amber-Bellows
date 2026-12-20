@@ -1,3 +1,4 @@
+// Stage configurations, target temperature zones, and alloy recipes
 (function (global) {
   'use strict';
 
