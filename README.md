@@ -61,3 +61,4 @@ No backend or build step is required. Open `Amber-Bellows/index.html` directly i
 ## Game Overview: Forge and bellows timing puzzle adventure.
 Controls: Use Spacebar or Up Arrow to pump the bellows and regulate heat.
 Objective: Maintain optimal forge temperature to craft all ancient artifacts.
+Hazard Warning: Overheating the furnace will reset current forging progress.
