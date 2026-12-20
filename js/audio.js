@@ -1,3 +1,4 @@
+// Web Audio synthesizer for bellows air rush and anvil strike effects
 (function (global) {
   'use strict';
 
