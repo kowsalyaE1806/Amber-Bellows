@@ -450,3 +450,4 @@
 
   AmberBellows.Vehicle = Vehicle;
 })(window);
+// End of thermal simulation and airflow calculations
