@@ -419,3 +419,4 @@
 
   AmberBellows.UIController = UIController;
 })(window);
+// End of HUD gauge and modal display controllers
