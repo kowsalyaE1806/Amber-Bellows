@@ -57,3 +57,5 @@ No backend or build step is required. Open `Amber-Bellows/index.html` directly i
 3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
 4. Select the `main` branch and `/ (root)` folder, then click **Save**.
 5. Your game will be live at `https://<your-username>.github.io/Amber-Bellows/`.
+## Game Overview: Forge and bellows timing puzzle adventure.
+## Game Overview: Forge and bellows timing puzzle adventure.
